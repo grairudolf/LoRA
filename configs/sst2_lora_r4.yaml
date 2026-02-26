@@ -1,0 +1,38 @@
+seed: 42
+run_name: sst2_lora_r4
+output_dir: outputs
+
+model:
+  name: distilbert-base-uncased
+
+data:
+  name: sst2
+  max_length: 128
+  num_workers: 0
+
+training:
+  mode: lora
+  epochs: 3
+  batch_size: 32
+  lr: 0.0003
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  max_grad_norm: 1.0
+  log_every_steps: 50
+
+lora:
+  r: 4
+  alpha: 16
+  dropout: 0.1
+  target_modules: ["q_lin", "v_lin"]
+
+evaluation:
+  main_metric: accuracy
+
+determinism:
+  deterministic: true
+
+logging:
+  backend: mlflow
+  tracking_uri: file:./mlruns
+  experiment_name: lora-replication

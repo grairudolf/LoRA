@@ -1,0 +1,38 @@
+seed: 42
+run_name: agnews_full_finetune
+output_dir: outputs
+
+model:
+  name: distilbert-base-uncased
+
+data:
+  name: ag_news
+  max_length: 128
+  num_workers: 0
+
+training:
+  mode: full_finetune
+  epochs: 3
+  batch_size: 32
+  lr: 0.00002
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  max_grad_norm: 1.0
+  log_every_steps: 100
+
+lora:
+  r: 4
+  alpha: 16
+  dropout: 0.1
+  target_modules: ["q_lin", "v_lin"]
+
+evaluation:
+  main_metric: accuracy
+
+determinism:
+  deterministic: true
+
+logging:
+  backend: mlflow
+  tracking_uri: file:./mlruns
+  experiment_name: lora-replication
