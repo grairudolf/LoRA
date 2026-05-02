@@ -20,7 +20,7 @@ This repository reproduces the core setup of **LoRA: Low-Rank Adaptation of Larg
 - Baselines:
   - `full_finetune`: train all parameters
   - `frozen_backbone`: train classification head only
-  - `lora`: freeze backbone, train LoRA adapters (+ classification head)
+  - `lora`: freeze backbone, train LoRA adapters (+ classification head).
 
 ## 3. Repository Structure
 
@@ -32,6 +32,7 @@ This repository reproduces the core setup of **LoRA: Low-Rank Adaptation of Larg
 ├── data/           # Dataset loading & preprocessing
 ├── evaluation/     # Metrics
 ├── experiments/    # Run scripts
+├── notebooks/      # Jupyter notebook implementation
 ├── README.md
 └── reproducibility_report.md
 ```
